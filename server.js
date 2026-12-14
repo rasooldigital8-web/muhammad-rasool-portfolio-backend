@@ -5,6 +5,12 @@ const cors = require('cors');
 const express = require('express');
 const mongoose = require('mongoose');
 const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const inquiryRoutes = require('./routes/inquiryRoutes');
+const projectRoutes = require('./routes/projectRoutes');
+const serviceRoutes = require('./routes/serviceRoutes');
+const settingsRoutes = require('./routes/settingsRoutes');
+const testimonialRoutes = require('./routes/testimonialRoutes');
 
 const app = express();
 
@@ -36,19 +42,12 @@ app.get('/api/health', (request, response) => {
   });
 });
 
-const routes = [
-  ['/api/auth', './routes/authRoutes'],
-  ['/api/inquiries', './routes/inquiryRoutes'],
-  ['/api/projects', './routes/projectRoutes'],
-  ['/api/services', './routes/serviceRoutes'],
-  ['/api/settings', './routes/settingsRoutes'],
-  ['/api/testimonials', './routes/testimonialRoutes'],
-];
-
-for (const [routePath, modulePath] of routes) {
-  const routeModule = require(modulePath);
-  app.use(routePath, routeModule);
-}
+app.use('/api/auth', authRoutes);
+app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/projects', projectRoutes);
+app.use('/api/services', serviceRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/testimonials', testimonialRoutes);
 
 app.use((request, response) => {
   response.status(404).json({
