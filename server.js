@@ -46,16 +46,8 @@ const routes = [
 ];
 
 for (const [routePath, modulePath] of routes) {
-  try {
-    const routeModule = require(modulePath);
-    if (typeof routeModule === 'function') {
-      app.use(routePath, routeModule);
-    }
-  } catch (error) {
-    if (error.code !== 'MODULE_NOT_FOUND') {
-      throw error;
-    }
-  }
+  const routeModule = require(modulePath);
+  app.use(routePath, routeModule);
 }
 
 app.use((request, response) => {
