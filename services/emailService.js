@@ -32,7 +32,7 @@ const sendInquiryEmail = async (inquiry) => {
     process.env.SMTP_FROM ||
     process.env.SMTP_USER;
 
-  const info = await transporter.sendMail({
+  const adminInfo = await transporter.sendMail({
     from: sender,
     to: recipient,
     replyTo: inquiry.email,
@@ -46,9 +46,29 @@ const sendInquiryEmail = async (inquiry) => {
     ].join('\n'),
   });
 
+  const replyInfo = await transporter.sendMail({
+    from: sender,
+    to: inquiry.email,
+    replyTo: recipient,
+    subject: 'Thanks for contacting Muhammad Rasool',
+    text: [
+      `Hi ${inquiry.name},`,
+      '',
+      'Thank you for your message. I have received your inquiry and will get back to you within 24 hours.',
+      '',
+      'Message summary:',
+      `Project: ${inquiry.project || 'General inquiry'}`,
+      inquiry.message,
+      '',
+      'Best regards,',
+      'Muhammad Rasool',
+    ].join('\n'),
+  });
+
   return {
     sent: true,
-    messageId: info.messageId,
+    messageId: adminInfo.messageId,
+    autoReplyMessageId: replyInfo.messageId,
   };
 };
 
