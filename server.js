@@ -18,6 +18,7 @@ const allowedOrigins = [
   process.env.CLIENT_URL,
   'http://127.0.0.1:5173',
   'http://localhost:5173',
+  'https://muhammad-rasool-portfolio-frontend.vercel.app'
 ].filter(Boolean);
 
 app.use(cors({
