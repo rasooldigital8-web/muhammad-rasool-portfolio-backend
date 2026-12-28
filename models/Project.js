@@ -27,6 +27,10 @@ const projectSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    videoUrl: {
+      type: String,
+      trim: true,
+    },
     accent: {
       type: String,
       trim: true,

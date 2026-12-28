@@ -23,7 +23,7 @@ const settingSchema = new mongoose.Schema(
     whatsapp: {
       type: String,
       trim: true,
-      default: '',
+      default: 'https://wa.me/923430084160',
     },
     linkedin: {
       type: String,
